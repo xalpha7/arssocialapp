@@ -57,8 +57,8 @@
       ]
     },
     {
-      "id": "social-clubs",
-      "title": "Social Clubs",
+      "id": "clubs",
+      "title": "Clubs",
       "subtitle": "Interest-based groups, events and meetups",
       "icon": "clubs",
       "enabled": true,
@@ -90,7 +90,7 @@
       ]
     }
   ],
-  "socialClubCategories": [
+  "clubCategories": [
     "Music",
     "Reading",
     "Gaming",
