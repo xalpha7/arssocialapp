@@ -41,6 +41,35 @@
     For more details:
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
+  <script src="https://unpkg.com/@peertube/embed-api/build/player.min.js" defer></script>
+  <script>
+    (function () {
+      const players = new Map();
+      function getPlayer(iframe) {
+        if (!iframe || !window.PeerTubePlayer) return null;
+        if (!players.has(iframe)) {
+          players.set(iframe, new window.PeerTubePlayer(iframe));
+        }
+        return players.get(iframe);
+      }
+      window.arsVideoControl = function (iframeId, action) {
+        const iframe = document.getElementById(iframeId);
+        const player = getPlayer(iframe);
+        if (!player) return false;
+        player.ready.then(function () {
+          if (action === 'play') player.play();
+          else if (action === 'pause') player.pause();
+        }).catch(function () {});
+        return true;
+      };
+      window.arsVideoDispose = function (iframeId) {
+        const iframe = document.getElementById(iframeId);
+        if (iframe && players.has(iframe)) {
+          players.delete(iframe);
+        }
+      };
+    })();
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>
